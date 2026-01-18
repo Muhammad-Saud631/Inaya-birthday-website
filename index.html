@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Happy Birthday Inaya ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body { font-family: 'Baloo 2', cursive; }
+
+    /* Loader */
+    #loader { animation: fadeOut 1s ease forwards; animation-delay: 2.5s; }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+    /* Floating balloons */
+    .balloon {
+      position: fixed;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      animation: floatUp 14s infinite linear;
+      opacity: 0.8;
+      z-index: 0;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: #aaa;
+      left: 50%;
+      top: 80px;
+    }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-120vh); } }
+
+    /* Mascot */
+    .mascot { animation: peek 4s infinite; }
+    @keyframes peek {
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(-20px); }
+    }
+
+    /* Candle */
+    .flame { animation: flicker 0.3s infinite; }
+    @keyframes flicker { 0%{opacity:1}50%{opacity:.4}100%{opacity:1} }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-pink-50 to-orange-200 overflow-x-hidden">
+
+<!-- Loader -->
+<div id="loader" class="fixed inset-0 z-50 flex items-center justify-center bg-white">
+  <div class="text-5xl animate-bounce">🍼🎂🧸</div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Music Button -->
+<button onclick="toggleMusic()" class="fixed bottom-6 right-6 z-40 bg-white/80 backdrop-blur px-5 py-3 rounded-full shadow-xl">🎵</button>
+
+<!-- Balloons -->
+<div class="balloon bg-pink-300 left-[5%]"></div>
+<div class="balloon bg-yellow-300 left-[25%]" style="animation-delay:2s"></div>
+<div class="balloon bg-blue-300 left-[50%]" style="animation-delay:4s"></div>
+<div class="balloon bg-green-300 left-[70%]" style="animation-delay:1s"></div>
+<div class="balloon bg-purple-300 left-[90%]" style="animation-delay:3s"></div>
+
+<!-- Age Badge -->
+<div class="fixed top-6 right-6 z-30 bg-pink-500 text-white px-6 py-3 rounded-full animate-bounce">🎉 Inaya is 1 Today 🎉</div>
+
+<!-- Mascot -->
+<div class="fixed bottom-24 left-0 z-30 mascot text-6xl">🧸💬</div>
+
+<!-- Header -->
+<header class="relative z-10 text-center py-20">
+  <h1 class="text-6xl font-bold animate-pulse">Happy Birthday Inaya 🎂</h1>
+  <p class="text-2xl mt-4">Our Little Angel ✨</p>
+
+  <!-- Cake -->
+  <div class="text-6xl mt-10">🎂<span id="flame" class="flame">🔥</span></div>
+  <button onclick="blowCandle()" class="mt-4 bg-pink-400 text-white px-6 py-2 rounded-full">Blow Candle 💨</button>
+</header>
+
+<!-- Slideshow -->
+<section class="relative z-10 max-w-4xl mx-auto">
+  <img id="slideshow" src="image1.jpg" class="rounded-3xl shadow-2xl mx-auto" />
+</section>
+
+<!-- Gallery -->
+<section class="relative z-10 max-w-6xl mx-auto mt-20 px-4">
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+    <img src="image1.jpeg" class="rounded-3xl hover:scale-105 transition" />
+    <img src="image2.jpeg" class="rounded-3xl hover:scale-105 transition" />
+    <img src="image3.jpeg" class="rounded-3xl hover:scale-105 transition" />
+    <img src="image4.jpeg" class="rounded-3xl hover:scale-105 transition" />
+    <img src="image5.jpeg" class="rounded-3xl hover:scale-105 transition" />
+    <img src="image6.jpeg" class="rounded-3xl hover:scale-105 transition" />
+  </div>
+</section>
+
+<!-- Gift -->
+<section class="relative z-10 text-center mt-20">
+  <button onclick="openGift()" class="text-6xl animate-bounce">🎁</button>
+</section>
+
+<!-- Popup -->
+<div id="popup" class="fixed inset-0 hidden z-40 bg-black/50 flex items-center justify-center">
+  <div class="bg-white p-10 rounded-3xl text-center">
+    <h2 class="text-3xl font-bold mb-4">💖 From Saud Mamu</h2>
+    <p>You are very special to us, Inaya 🌸</p>
+    <button onclick="closePopup()" class="mt-6 bg-pink-400 text-white px-6 py-2 rounded-full">Close</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="relative z-10 mt-20 py-6 bg-orange-300 text-center">
+  Made with ❤️ for Inaya | A magical memory ✨
+</footer>
+
+<script>
+  // Confetti
+  confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+
+  // Music
+  const music = document.getElementById('bgMusic');
+  function toggleMusic(){ music.paused ? music.play() : music.pause(); }
+
+  // Candle
+  function blowCandle(){ document.getElementById('flame').style.display='none'; confetti(); }
+
+  // Slideshow
+  const images = ['image1.jpg','image2.jpg','image3.jpg','image4.jpg','image5.jpg','image6.jpg'];
+  let i=0;
+  setInterval(()=>{ document.getElementById('slideshow').src = images[i=(i+1)%images.length]; },3000);
+
+  // Gift
+  function openGift(){ document.getElementById('popup').classList.remove('hidden'); }
+  function closePopup(){ document.getElementById('popup').classList.add('hidden'); }
+
+  // Stars on click
+  document.addEventListener('click', e => {
+    confetti({ particleCount: 30, spread: 40, origin: { x: e.clientX/window.innerWidth, y: e.clientY/window.innerHeight } });
+  });
+</script>
+
+</body>
+</html>
